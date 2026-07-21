@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Web.Mvc;
 using WaterlilyEmployeeApp.Repository;
 using WaterlilyEmployeeApp.Service.Interfaces;
@@ -55,7 +55,7 @@ namespace WaterlilyEmployeeApp.Web.Controllers
             };
 
             _employeeService.AddEmployee(employee);
-
+            TempData["SuccessMessage"] = "Employee created successfully.";
             return RedirectToAction("Index");
         }
 
@@ -99,7 +99,7 @@ namespace WaterlilyEmployeeApp.Web.Controllers
             };
 
             _employeeService.UpdateEmployee(employee);
-
+            TempData["SuccessMessage"] = "Employee updated successfully.";
             return RedirectToAction("Index");
         }
         // GET: Employee/Delete/5
@@ -129,7 +129,7 @@ namespace WaterlilyEmployeeApp.Web.Controllers
         public ActionResult DeleteConfirmed(int id)
         {
             _employeeService.DeleteEmployee(id);
-
+            TempData["SuccessMessage"] = "Employee deleted successfully.";
             return RedirectToAction("Index");
         }
     }

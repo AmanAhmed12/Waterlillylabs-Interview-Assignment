@@ -55,6 +55,68 @@
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
     @RenderSection("scripts", required: false)
+
+    @* Snackbar component *@
+    <style>
+        #snackbar {
+            visibility: hidden;
+            min-width: 250px;
+            color: #fff;
+            background-color: #333;
+            text-align: left;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 9999;
+            right: 30px;
+            bottom: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            opacity: 0;
+            transition: opacity 0.4s, bottom 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #snackbar.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+
+        #snackbar.snackbar-success {
+            background-color: #28a745; /* Solid Green */
+        }
+
+        #snackbar.snackbar-error {
+            background-color: #dc3545; /* Solid Red */
+        }
+    </style>
+    <div id="snackbar"></div>
+
+    <script>
+        $(document).ready(function () {
+            var successMsg = '@Html.Raw(TempData["SuccessMessage"] != null ? TempData["SuccessMessage"].ToString().Replace("'", "\\'") : "")';
+            var errorMsg = '@Html.Raw(TempData["ErrorMessage"] != null ? TempData["ErrorMessage"].ToString().Replace("'", "\\'") : "")';
+
+            if (successMsg || errorMsg) {
+                var $snackbar = $('#snackbar');
+                if (successMsg) {
+                    $snackbar.html('&#10003; ' + successMsg).addClass('snackbar-success');
+                } else {
+                    $snackbar.html('&#9888;&#65039; ' + errorMsg).addClass('snackbar-error');
+                }
+                
+                $snackbar.addClass('show');
+                
+                setTimeout(function () {
+                    $snackbar.removeClass('show');
+                }, 5000);
+            }
+        });
+    </script>
 </body>
 </html>
 

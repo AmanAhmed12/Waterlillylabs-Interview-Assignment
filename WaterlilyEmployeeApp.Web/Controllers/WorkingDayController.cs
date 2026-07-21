@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.Mvc;
 using WaterlilyEmployeeApp.Service.Interfaces;
 using WaterlilyEmployeeApp.Service.Services;
@@ -51,10 +51,12 @@ namespace WaterlilyEmployeeApp.Web.Controllers
                 );
 
                 model.Message = $"Working Days: {model.WorkingDays}";
+                TempData["SuccessMessage"] = "Calculation complete!";
             }
             catch (ArgumentException ex)
             {
                 ModelState.AddModelError("", ex.Message);
+                TempData["ErrorMessage"] = ex.Message;
             }
 
             return View(model);
