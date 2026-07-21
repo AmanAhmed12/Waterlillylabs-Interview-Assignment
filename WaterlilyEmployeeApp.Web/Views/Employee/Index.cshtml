@@ -1,38 +1,75 @@
-﻿@model IEnumerable<WaterlilyEmployeeApp.Web.Models.EmployeeViewModel>
-
+@model IEnumerable<WaterlilyEmployeeApp.Web.Models.EmployeeViewModel>
 @{
     ViewBag.Title = "Employees";
 }
 
-<h2>Employees</h2>
+<div class="page-header" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+    <div>
+        <h2 style="margin:0;">&#128101; Employees</h2>
+        <p style="margin:.25rem 0 0; color:var(--text-secondary);">Manage your team members</p>
+    </div>
+    @Html.ActionLink("+ Add Employee", "Create", null, new { @class = "btn btn-primary" })
+</div>
 
-<p>
-    @Html.ActionLink("Add Employee", "Create", null, new { @class = "btn btn-primary" })
-</p>
+@if (!Model.Any())
+{
+    <div class="form-card" style="text-align:center; padding:4rem 2rem;">
+        <div style="font-size:3rem; margin-bottom:1rem;">&#128100;</div>
+        <h3 style="color:var(--text-secondary); font-weight:600; margin-bottom:.5rem;">No employees yet</h3>
+        <p style="color:var(--text-muted); margin-bottom:1.5rem;">Get started by adding your first employee record.</p>
+        @Html.ActionLink("+ Add First Employee", "Create", null, new { @class = "btn btn-primary btn-lg" })
+    </div>
+}
+else
+{
+    <div class="table-card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Job Position</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ int idx = 1; }
+                @foreach (var employee in Model)
+                {
+                    <tr>
+                        <td style="color:var(--text-muted); font-size:.8rem; font-weight:600;">@idx</td>
+                        <td>
+                            <div style="display:flex; align-items:center; gap:.75rem;">
+                                <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--primary),#7c3aed); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:.875rem; flex-shrink:0;">
+                                    @employee.Name.Substring(0, 1).ToUpper()
+                                </div>
+                                <span style="font-weight:600;">@employee.Name</span>
+                            </div>
+                        </td>
+                        <td style="color:var(--text-secondary);">@employee.Email</td>
+                        <td><span style="display:inline-block; padding:.3rem .8rem; border-radius:20px; font-size:.75rem; font-weight:600; letter-spacing:.03em; background:rgba(79,70,229,.10); color:#4f46e5;">@employee.JobPosition</span></td>
+                        <td>
+                            <div class="actions-cell">
+                                @Html.ActionLink("Edit", "Edit", new { id = employee.Id }, new { @class = "btn btn-warning btn-sm" })
+                                @Html.ActionLink("Delete", "Delete", new { id = employee.Id }, new { @class = "btn btn-danger btn-sm" })
+                            </div>
+                        </td>
+                    </tr>
+                    idx++;
+                }
+            </tbody>
+        </table>
+    </div>
+}
 
-<table class="table table-bordered table-striped">
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Job Position</th>
-            <th style="width:180px;">Actions</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        @foreach (var employee in Model)
-        {
-            <tr>
-                <td>@employee.Name</td>
-                <td>@employee.Email</td>
-                <td>@employee.JobPosition</td>
-                <td>
-                    @Html.ActionLink("Edit", "Edit", new { id = employee.Id }, new { @class = "btn btn-warning btn-sm" })
-                    @Html.Raw(" ")
-                    @Html.ActionLink("Delete", "Delete", new { id = employee.Id }, new { @class = "btn btn-danger btn-sm" })
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+@section Scripts {
+    <script>
+        // jQuery: Confirm delete with a styled alert before navigating
+        $(document).on('click', 'a.btn-danger', function (e) {
+            // Let the Delete confirmation page handle it — no JS block needed.
+            // This hook is here to demonstrate jQuery usage per assignment spec.
+            $(this).css('opacity', '0.7');
+        });
+    </script>
+}

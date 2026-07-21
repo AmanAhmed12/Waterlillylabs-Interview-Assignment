@@ -3,39 +3,56 @@
     ViewBag.Title = "Dashboard";
 }
 
-<div class="jumbotron" style="background:#f8f9fa; padding:2rem; border-radius:8px; margin-top:20px;">
-    <h1 class="display-4">Welcome, @UserHelper.GetUserName()</h1>
-    <p class="lead">Waterlily Employee Management Application</p>
-    <hr class="my-4" />
-    <p>Use the navigation above or the shortcuts below to manage employees and calculate working days.</p>
+<div class="dashboard-hero">
+    <h1>Welcome back, @UserHelper.GetUserName() &#x1F44B;</h1>
+    <p>Waterlily Employee Management &mdash; your all-in-one HR workspace</p>
 </div>
 
-<div class="row" style="margin-top:20px;">
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
 
-    <div class="col-md-6">
-        <div class="card" style="border-left: 4px solid #0d6efd;">
-            <div class="card-body">
-                <h5 class="card-title">&#128101; Employee Management</h5>
-                <p class="card-text">
-                    Create, view, update and delete employee records.<br />
-                    Each record holds the employee's name, email address and job position.
-                </p>
-                @Html.ActionLink("Go to Employees", "Index", "Employee", null, new { @class = "btn btn-primary" })
+    <div class="hero-card hero-card-blue" style="animation-delay:.1s;">
+        <span class="hero-icon">&#128101;</span>
+        <h5>Employee Management</h5>
+        <p>Create, view, update and delete employee records.<br />Manage names, emails and job positions.</p>
+        @Html.ActionLink("Manage Employees →", "Index", "Employee", null, new { @class = "btn btn-lg", style = "background:rgba(255,255,255,.18); color:#fff; backdrop-filter:blur(6px);" })
+    </div>
+
+    <div class="hero-card hero-card-teal" style="animation-delay:.2s;">
+        <span class="hero-icon">&#128197;</span>
+        <h5>Working Days Calculator</h5>
+        <p>Calculate working days between any two dates.<br />Weekends &amp; public holidays excluded automatically.</p>
+        @Html.ActionLink("Open Calculator →", "Index", "WorkingDay", null, new { @class = "btn btn-lg", style = "background:rgba(255,255,255,.18); color:#fff; backdrop-filter:blur(6px);" })
+    </div>
+
+</div>
+
+<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.5rem;">
+    <div class="card" style="animation-delay:.3s;">
+        <div class="card-body" style="display:flex; align-items:center; gap:1rem;">
+            <span style="font-size:1.75rem;">&#9989;</span>
+            <div>
+                <div style="font-size:.75rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em;">Architecture</div>
+                <div style="font-size:.9rem; color:var(--text-primary); font-weight:500;">Service &amp; Repository Pattern</div>
             </div>
         </div>
     </div>
-
-    <div class="col-md-6">
-        <div class="card" style="border-left: 4px solid #198754;">
-            <div class="card-body">
-                <h5 class="card-title">&#128197; Working Days Calculator</h5>
-                <p class="card-text">
-                    Calculate the number of working days between any two dates.<br />
-                    Weekends and public holidays are automatically excluded.
-                </p>
-                @Html.ActionLink("Go to Calculator", "Index", "WorkingDay", null, new { @class = "btn btn-success" })
+    <div class="card" style="animation-delay:.35s;">
+        <div class="card-body" style="display:flex; align-items:center; gap:1rem;">
+            <span style="font-size:1.75rem;">&#9889;</span>
+            <div>
+                <div style="font-size:.75rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em;">Performance</div>
+                <div style="font-size:.9rem; color:var(--text-primary); font-weight:500;">In-Memory Caching Enabled</div>
             </div>
         </div>
     </div>
-
-</div>
+    <div class="card" style="animation-delay:.4s;">
+        <div class="card-body" style="display:flex; align-items:center; gap:1rem;">
+            <span style="font-size:1.75rem;">&#128274;</span>
+            <div>
+                <div style="font-size:.75rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em;">Data</div>
+                <div style="font-size:.9rem; color:var(--text-primary); font-weight:500;">EF Database First (EDMX)</div>
+            </div>
+        </div>
+    </div>
+</div>
+

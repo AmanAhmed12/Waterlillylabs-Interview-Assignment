@@ -1,60 +1,62 @@
-﻿@model WaterlilyEmployeeApp.Web.Models.EmployeeViewModel
-
+@model WaterlilyEmployeeApp.Web.Models.EmployeeViewModel
 @{
     ViewBag.Title = "Edit Employee";
 }
 
-<h2>Edit Employee</h2>
+<div class="page-header">
+    <h2>&#9998; Edit Employee</h2>
+    <p>Update the details for this employee record.</p>
+</div>
 
-@using (Html.BeginForm())
-{
-    @Html.AntiForgeryToken()
+<div class="form-card" style="max-width:600px;">
 
-    @Html.HiddenFor(model => model.Id)
+    @Html.ValidationSummary(true, "", new { @class = "validation-summary-errors" })
 
-    <div class="form-horizontal">
-
-        <hr />
-
-        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
 
         <div class="form-group">
-            @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label col-md-2" })
-
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
-            </div>
+            @Html.LabelFor(m => m.Name, "Full Name")
+            @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "e.g. John Smith" })
+            @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "control-label col-md-2" })
-
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control", type = "email" } })
-                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
-            </div>
+            @Html.LabelFor(m => m.Email, "Email Address")
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", placeholder = "e.g. john@company.com" })
+            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.JobPosition, htmlAttributes: new { @class = "control-label col-md-2" })
-
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.JobPosition, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.JobPosition, "", new { @class = "text-danger" })
-            </div>
+            @Html.LabelFor(m => m.JobPosition, "Job Position")
+            @Html.TextBoxFor(m => m.JobPosition, new { @class = "form-control", placeholder = "e.g. Software Engineer" })
+            @Html.ValidationMessageFor(m => m.JobPosition, "", new { @class = "text-danger" })
         </div>
 
-        <div class="form-group">
-            <div class="col-md-offset-2 col-md-10">
-                <input type="submit" value="Update" class="btn btn-warning" />
-                @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-default" })
-            </div>
+        <div style="display:flex; gap:.75rem; align-items:center; margin-top:1.75rem; padding-top:1.25rem; border-top:1px solid var(--border);">
+            <button type="submit" class="btn btn-warning btn-lg">&#10003; Update Employee</button>
+            @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-outline" })
         </div>
+    }
 
-    </div>
-}
+</div>
 
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
-}
+    <script>
+        // jQuery: Highlight active label on focus — per assignment jQuery requirement
+        $(document).ready(function () {
+            $('.form-control').on('focus', function () {
+                $(this).closest('.form-group')
+                    .find('label')
+                    .css({ color: '#d97706', transition: 'color .2s' });
+            }).on('blur', function () {
+                $(this).closest('.form-group')
+                    .find('label')
+                    .css({ color: 'var(--text-primary)' });
+            });
+        });
+    </script>
+}

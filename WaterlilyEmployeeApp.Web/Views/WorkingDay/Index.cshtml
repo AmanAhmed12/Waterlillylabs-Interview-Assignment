@@ -1,63 +1,149 @@
-﻿@model WaterlilyEmployeeApp.Web.Models.WorkingDayViewModel
-
+@model WaterlilyEmployeeApp.Web.Models.WorkingDayViewModel
 @{
-    ViewBag.Title = "Working Day Calculator";
+    ViewBag.Title = "Working Days Calculator";
 }
 
-<h2>Working Day Calculator</h2>
+<div class="page-header">
+    <h2>&#128197; Working Days Calculator</h2>
+    <p>Calculate working days between two dates, excluding weekends and public holidays.</p>
+</div>
 
-@using (Html.BeginForm())
-{
-    @Html.AntiForgeryToken()
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:start;">
 
-    <div class="form-horizontal">
+    @* ── Left: Calculator Form ── *@
+    <div class="form-card">
+        <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:1.5rem; color:var(--text-primary);">
+            &#128338; Select Date Range
+        </h3>
 
-        <hr />
+        @Html.ValidationSummary(false, "", new { @class = "validation-summary-errors" })
 
-        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.StartDate, htmlAttributes: new { @class = "control-label col-md-2" })
-
-            <div class="col-md-10">
-                @Html.TextBoxFor(model => model.StartDate,
-                    "{0:yyyy-MM-dd}",
-                    new { @class = "form-control", type = "date" })
-
-                @Html.ValidationMessageFor(model => model.StartDate, "", new { @class = "text-danger" })
+            <div class="form-group">
+                @Html.LabelFor(m => m.StartDate, "Start Date")
+                @Html.TextBoxFor(m => m.StartDate, "{0:yyyy-MM-dd}",
+                    new { @class = "form-control", type = "date", id = "startDate" })
+                @Html.ValidationMessageFor(m => m.StartDate, "", new { @class = "text-danger" })
+                <small style="color:var(--text-muted); font-size:.8rem; margin-top:.3rem; display:block;">
+                    &#9888; Start date must be a weekday (Mon&ndash;Fri)
+                </small>
             </div>
-        </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.EndDate, htmlAttributes: new { @class = "control-label col-md-2" })
-
-            <div class="col-md-10">
-                @Html.TextBoxFor(model => model.EndDate,
-                    "{0:yyyy-MM-dd}",
-                    new { @class = "form-control", type = "date" })
-
-                @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+            <div class="form-group">
+                @Html.LabelFor(m => m.EndDate, "End Date")
+                @Html.TextBoxFor(m => m.EndDate, "{0:yyyy-MM-dd}",
+                    new { @class = "form-control", type = "date", id = "endDate" })
+                @Html.ValidationMessageFor(m => m.EndDate, "", new { @class = "text-danger" })
             </div>
-        </div>
 
-        <div class="form-group">
-            <div class="col-md-offset-2 col-md-10">
-                <input type="submit"
-                       value="Calculate"
-                       class="btn btn-primary" />
-            </div>
-        </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:.5rem;">
+                &#9654; Calculate Working Days
+            </button>
+        }
+    </div>
 
+    @* ── Right: Result Panel ── *@
+    <div>
         @if (!string.IsNullOrEmpty(Model.Message))
         {
-            <div class="alert alert-success">
-                @Model.Message
+            <div class="form-card" style="text-align:center; padding:2.5rem 2rem; border-top:4px solid #10b981;">
+                <div style="font-size:5rem; font-weight:800; color:#10b981; line-height:1; margin-bottom:.5rem;" id="resultNumber">
+                    @Model.WorkingDays
+                </div>
+                <div style="font-size:1.1rem; font-weight:600; color:var(--text-secondary); margin-bottom:1.5rem;">
+                    Working @(Model.WorkingDays == 1 ? "Day" : "Days")
+                </div>
+                <div style="background:var(--bg-base); border-radius:var(--radius-sm); padding:1rem; font-size:.875rem; color:var(--text-secondary); line-height:1.6;">
+                    From <strong>@(Model.StartDate.Value.ToString("dd MMM yyyy"))</strong><br />
+                    To &nbsp;&nbsp;<strong>@(Model.EndDate.Value.ToString("dd MMM yyyy"))</strong>
+                </div>
+                <div style="margin-top:1rem;">
+                    <span style="display:inline-block; padding:.3rem .8rem; border-radius:20px; font-size:.75rem; font-weight:600; background:rgba(16,185,129,.12); color:#059669;">&#10003; Excludes weekends &amp; public holidays</span>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="form-card" style="text-align:center; padding:3rem 2rem; border:2px dashed var(--border);">
+                <div style="font-size:3rem; margin-bottom:1rem; opacity:.4;">&#128197;</div>
+                <p style="color:var(--text-muted); font-size:.9375rem;">
+                    Select a date range and click<br />
+                    <strong>Calculate</strong> to see the result.
+                </p>
             </div>
         }
 
+        <div class="form-card" style="margin-top:1rem; padding:1.25rem 1.5rem;">
+            <div style="font-size:.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; margin-bottom:.75rem;">
+                How it works
+            </div>
+            <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.5rem;">
+                <li style="display:flex; gap:.6rem; align-items:flex-start; font-size:.875rem; color:var(--text-secondary);">
+                    <span style="color:var(--primary); font-weight:700; flex-shrink:0;">&#10003;</span>
+                    Both start and end dates are <strong>inclusive</strong>
+                </li>
+                <li style="display:flex; gap:.6rem; align-items:flex-start; font-size:.875rem; color:var(--text-secondary);">
+                    <span style="color:var(--primary); font-weight:700; flex-shrink:0;">&#10003;</span>
+                    Saturdays &amp; Sundays are excluded
+                </li>
+                <li style="display:flex; gap:.6rem; align-items:flex-start; font-size:.875rem; color:var(--text-secondary);">
+                    <span style="color:var(--primary); font-weight:700; flex-shrink:0;">&#10003;</span>
+                    Public holidays are excluded (from DB)
+                </li>
+                <li style="display:flex; gap:.6rem; align-items:flex-start; font-size:.875rem; color:var(--text-secondary);">
+                    <span style="color:var(--danger); font-weight:700; flex-shrink:0;">&#10007;</span>
+                    Start date cannot be a Saturday or Sunday
+                </li>
+            </ul>
+        </div>
     </div>
-}
+
+</div>
 
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
-}
+    <script>
+        // jQuery: Validate that start date is a weekday before form submission
+        $(document).ready(function () {
+
+            // Highlight weekend start dates in real time
+            $('#startDate').on('change', function () {
+                var val = $(this).val();
+                if (!val) return;
+
+                var day = new Date(val).getDay(); // 0=Sun, 6=Sat
+
+                if (day === 0 || day === 6) {
+                    $(this).css({ borderColor: 'var(--danger)', boxShadow: '0 0 0 3px rgba(239,68,68,.15)' });
+                    $('#startDateWarning').fadeIn(200);
+                } else {
+                    $(this).css({ borderColor: 'var(--success)', boxShadow: '0 0 0 3px rgba(16,185,129,.15)' });
+                    $('#startDateWarning').fadeOut(200);
+                }
+            });
+
+            // Auto-set min end date when start date changes
+            $('#startDate').on('change', function () {
+                $('#endDate').attr('min', $(this).val());
+            });
+
+            // Animate result number on page load if visible
+            if ($('#resultNumber').length) {
+                var target = parseInt($('#resultNumber').text(), 10);
+                var current = 0;
+                var step = Math.max(1, Math.floor(target / 30));
+                var timer = setInterval(function () {
+                    current = Math.min(current + step, target);
+                    $('#resultNumber').text(current);
+                    if (current >= target) clearInterval(timer);
+                }, 30);
+            }
+        });
+    </script>
+    <span id="startDateWarning" style="display:none; color:var(--danger); font-size:.8rem;">
+        &#9888; Start date falls on a weekend &mdash; please choose a weekday.
+    </span>
+}
