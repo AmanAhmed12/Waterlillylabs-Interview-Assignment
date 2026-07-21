@@ -1,0 +1,150 @@
+## ============================================================
+## .gitignore for WaterlilyEmployeeApp (ASP.NET / C#)
+## ============================================================
+
+# -----------------------------------------------
+# Visual Studio files
+# -----------------------------------------------
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# -----------------------------------------------
+# Build outputs
+# -----------------------------------------------
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Ll]og/
+[Ll]ogs/
+
+# -----------------------------------------------
+# NuGet packages
+# -----------------------------------------------
+packages/
+*.nupkg
+*.snupkg
+.nuget/
+nuget.config
+
+# Restore stamp / lock files (keep packages.lock.json if you pin versions)
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# -----------------------------------------------
+# ASP.NET / Web
+# -----------------------------------------------
+# Published output
+publish/
+PublishProfiles/
+
+# Bundler & minifier output
+bundleconfig.json.bak
+
+# App_Data sensitive files
+**/App_Data/
+
+# -----------------------------------------------
+# .NET build & tool caches
+# -----------------------------------------------
+*.cache
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+orleans.codegen.cs
+
+# -----------------------------------------------
+# Roslyn / compiler outputs
+# -----------------------------------------------
+*.aps
+*.pch
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+
+# -----------------------------------------------
+# Test results
+# -----------------------------------------------
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+TestResult.xml
+*.trx
+*.coverage
+*.coveragexml
+_ReSharper*/
+*.DotSettings.user
+.localhistory/
+
+# -----------------------------------------------
+# ReSharper
+# -----------------------------------------------
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# -----------------------------------------------
+# Rider (JetBrains)
+# -----------------------------------------------
+.idea/
+*.sln.iml
+
+# -----------------------------------------------
+# Windows / OS artifacts
+# -----------------------------------------------
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# -----------------------------------------------
+# Secrets & sensitive config  ← IMPORTANT
+# -----------------------------------------------
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Local.json
+*.pfx
+*.p12
+secrets.json
+**/.secrets/
+
+# -----------------------------------------------
+# Docker (if added later)
+# -----------------------------------------------
+.dockerignore
+
+# -----------------------------------------------
+# Node / front-end tooling (if added later)
+# -----------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dist/
+.parcel-cache/
+
+# -----------------------------------------------
+# Miscellaneous
+# -----------------------------------------------
+*.tmp
+*.temp
+*.bak
+*.orig
+*.log
