@@ -1,9 +1,23 @@
-﻿@{
+@{
     ViewBag.Title = "About";
 }
 <main aria-labelledby="title">
-    <h2 id="title">@ViewBag.Title.</h2>
-    <h3>@ViewBag.Message</h3>
+    <h2 id="title">About Waterlily Employee App</h2>
+    <p class="lead">A C# ASP.NET MVC 5 application built as a technical assessment for Waterlily Labs.</p>
 
-    <p>Use this area to provide additional information.</p>
-</main>
+    <h4>Features</h4>
+    <ul>
+        <li>Full employee CRUD (Create, Read, Update, Delete) with EF Database-First</li>
+        <li>Working days calculator — excludes weekends and public holidays</li>
+        <li>Service &amp; Repository layer architecture with interface-based contracts</li>
+        <li>In-memory caching using <code>System.Runtime.Caching.MemoryCache</code></li>
+        <li>Use of C# delegates (<code>Func&lt;DateTime, bool&gt;</code>) in business logic</li>
+    </ul>
+
+    <h4>Architecture</h4>
+    <ul>
+        <li><strong>WaterlilyEmployeeApp.Repository</strong> — ADO.NET Database-First EDMX + repository pattern</li>
+        <li><strong>WaterlilyEmployeeApp.Service</strong> — business logic, caching, delegates</li>
+        <li><strong>WaterlilyEmployeeApp.Web</strong> — ASP.NET MVC 5 controllers, views, Bootstrap 5 UI</li>
+    </ul>
+</main>

@@ -1,33 +1,41 @@
-﻿@{
-    ViewBag.Title = "Home Page";
+@using WaterlilyEmployeeApp.Web.Helpers
+@{
+    ViewBag.Title = "Dashboard";
 }
 
-<main>
-    <section class="row" aria-labelledby="aspnetTitle">
-        <h1 id="title">ASP.NET</h1>
-        <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS and JavaScript.</p>
-        <p><a href="https://asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
-    </section>
+<div class="jumbotron" style="background:#f8f9fa; padding:2rem; border-radius:8px; margin-top:20px;">
+    <h1 class="display-4">Welcome, @UserHelper.GetUserName()</h1>
+    <p class="lead">Waterlily Employee Management Application</p>
+    <hr class="my-4" />
+    <p>Use the navigation above or the shortcuts below to manage employees and calculate working days.</p>
+</div>
 
-    <div class="row">
-        <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-            <h2 id="gettingStartedTitle">Getting started</h2>
-            <p>
-                ASP.NET MVC gives you a powerful, patterns-based way to build dynamic websites that
-                enables a clean separation of concerns and gives you full control over markup
-                for enjoyable, agile development.
-            </p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301865">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="librariesTitle">
-            <h2 id="librariesTitle">Get more libraries</h2>
-            <p>NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301866">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="hostingTitle">
-            <h2 id="hostingTitle">Web Hosting</h2>
-            <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301867">Learn more &raquo;</a></p>
-        </section>
+<div class="row" style="margin-top:20px;">
+
+    <div class="col-md-6">
+        <div class="card" style="border-left: 4px solid #0d6efd;">
+            <div class="card-body">
+                <h5 class="card-title">&#128101; Employee Management</h5>
+                <p class="card-text">
+                    Create, view, update and delete employee records.<br />
+                    Each record holds the employee's name, email address and job position.
+                </p>
+                @Html.ActionLink("Go to Employees", "Index", "Employee", null, new { @class = "btn btn-primary" })
+            </div>
+        </div>
     </div>
-</main>
+
+    <div class="col-md-6">
+        <div class="card" style="border-left: 4px solid #198754;">
+            <div class="card-body">
+                <h5 class="card-title">&#128197; Working Days Calculator</h5>
+                <p class="card-text">
+                    Calculate the number of working days between any two dates.<br />
+                    Weekends and public holidays are automatically excluded.
+                </p>
+                @Html.ActionLink("Go to Calculator", "Index", "WorkingDay", null, new { @class = "btn btn-success" })
+            </div>
+        </div>
+    </div>
+
+</div>
